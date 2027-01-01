@@ -128,6 +128,7 @@ export class SchedulerEntityPicker extends LitElement {
                 .searchKeys=${SEARCH_KEYS}
                 .searchLabel=${hassLocalize('ui.dialogs.quick-bar.filter_placeholder', this.hass)}
                 @value-changed=${this._valueChanged}
+                @change=${(ev: Event) => ev.stopPropagation()}
                 hide-clear-icon
                 allow-custom-value
               >
