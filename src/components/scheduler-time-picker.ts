@@ -380,6 +380,7 @@ export class SchedulerTimePicker extends LitElement {
   }
 
   private _hoursChanged(ev: InputEvent) {
+    ev.stopPropagation();
     let value = Number((ev.target as HTMLInputElement).value);
     if (this.useAmPm) {
       const amPm = convertTo12Hour(this.hours).am_pm;
@@ -390,6 +391,7 @@ export class SchedulerTimePicker extends LitElement {
   }
 
   private _minutesChanged(ev: InputEvent) {
+    ev.stopPropagation();
     const value = Number((ev.target as HTMLInputElement).value);
     this.minutes = value;
     this._valueChanged();

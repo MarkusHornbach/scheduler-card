@@ -240,6 +240,7 @@ export class SchedulerComboSelector extends LitElement {
           <ha-input
             .value=${this.value || ''}
             @input=${this._valueChanged}
+            @change=${(ev: Event) => ev.stopPropagation()}
             .placeholder=""
             ?disabled=${this.disabled}
           ></ha-input>
